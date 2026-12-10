@@ -87,6 +87,13 @@ ol.cars{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
 footer{margin-top:24px;font-size:.76rem;color:var(--sub);line-height:1.6}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:.8rem;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.state .chip{background:rgba(255,255,255,.7)}
+.car{padding:12px 14px}
+.car .r2{display:flex;gap:14px;align-items:center;margin-top:6px;font-weight:600;flex-wrap:wrap}
+.car .r2 .rg{color:var(--sub);font-weight:500}
+.car .tags{margin-top:6px}
 </style>
 </head>
 <body>
@@ -108,22 +115,21 @@ footer{margin-top:24px;font-size:.76rem;color:var(--sub);line-height:1.6}
     <div class="logo" aria-hidden="true"><svg style="color:#fff"><use href="#i-scooter"/></svg></div>
     <div>
       <h1>附近找車</h1>
-      <p>WeMo「找車」任務改版原型・課堂作業</p>
+      <p>WeMo 找車改版原型・課堂作業</p>
     </div>
   </header>
-  <p class="note">非 WeMo 官方頁面。車號、位置、電量與時間皆為虛構示例，不連線、不能預訂或付款。</p>
+  <p class="note">非官方頁面・資料皆為虛構・不能預訂</p>
 
   <main>
     <section class="task" aria-labelledby="taskTitle">
       <h2 id="taskTitle" tabindex="-1">找一台走得到、電量夠騎的車</h2>
-      <p class="lead">先選位置與要騎多遠，再按查詢。結果會直接列出步行距離與可騎距離，不用一台一台點開。</p>
       <form id="qform" novalidate>
         <div class="field">
-          <label for="loc">我的位置（示範點）</label>
+          <label for="loc">我的位置</label>
           <select id="loc" name="loc">
-            <option value="A">示範點 A：營運範圍內，附近車多</option>
-            <option value="B">示範點 B：營運範圍內，附近車少</option>
-            <option value="C">示範點 C：不在營運範圍</option>
+            <option value="A">示範點 A（附近車多）</option>
+            <option value="B">示範點 B（附近車少）</option>
+            <option value="C">示範點 C（營運範圍外）</option>
           </select>
         </div>
         <fieldset>
@@ -137,26 +143,25 @@ footer{margin-top:24px;font-size:.76rem;color:var(--sub);line-height:1.6}
         <div class="field">
           <label for="trip">這趟要騎多遠</label>
           <select id="trip" name="trip">
-            <option value="3">約 3 公里（附近辦事）</option>
-            <option value="8" selected>約 8 公里（跨區通勤）</option>
+            <option value="3">約 3 公里</option>
+            <option value="8" selected>約 8 公里</option>
             <option value="15">約 15 公里</option>
             <option value="30">約 30 公里</option>
           </select>
-          <p class="hint">用來判斷每台車的「可騎距離」夠不夠，不是車子離你多遠。</p>
+          <p class="hint">用來判斷電量夠不夠騎，不是車子離你多遠。</p>
         </div>
-        <label class="chk"><input type="checkbox" id="onlyEnough"> 只顯示電量夠騎這趟的車</label>
+        <label class="chk"><input type="checkbox" id="onlyEnough"> 只看夠騎的車</label>
         <details class="teach">
-          <summary>教學情境（模擬連線結果）</summary>
+          <summary>教學情境：模擬連線結果</summary>
           <div class="field">
-            <label for="sim">這次查詢的連線結果</label>
+            <label for="sim">連線結果</label>
             <select id="sim">
-              <option value="normal">正常取得資料</option>
-              <option value="fail">讀取失敗（網路不穩）</option>
+              <option value="normal">正常</option>
+              <option value="fail">讀取失敗</option>
               <option value="maint">服務維護中</option>
-              <option value="stale">取得資料，但已過舊（25 分鐘前）</option>
+              <option value="stale">資料過舊（25 分鐘前）</option>
             </select>
-            <p class="hint">課堂驗收用：讓失敗與過舊狀態可以重現。</p>
-          </div>
+                      </div>
         </details>
         <div class="btns"><button class="btn pri" id="go" type="submit"><svg aria-hidden="true"><use href="#i-search"/></svg>查詢附近車輛</button></div>
       </form>
@@ -165,15 +170,14 @@ footer{margin-top:24px;font-size:.76rem;color:var(--sub);line-height:1.6}
     <section class="res" aria-labelledby="resTitle">
       <div class="res-h"><h2 id="resTitle" tabindex="-1">查詢結果</h2></div>
       <div id="status" role="status" aria-live="polite">
-        <div class="state empty"><div class="sh"><svg aria-hidden="true"><use href="#i-search"/></svg><div><h3>尚未查詢</h3><p>選好條件後按「查詢附近車輛」。</p></div></div></div>
+        <div class="state empty"><div class="sh"><svg aria-hidden="true"><use href="#i-search"/></svg><div><h3>尚未查詢</h3></div></div></div>
       </div>
       <div id="list"></div>
     </section>
   </main>
 
   <footer>
-    W12｜1711531005 鄧方晴｜觀察對象：WeMo Scooter app 6.65.0（iPhone 15 Pro Max／iOS 27.2.1，2026/12/08）。<br>
-    電量低於 30% 會限速的規則引自 WeMo 幫助中心〈租車還車須知〉；本頁數字皆為虛構。
+    W12｜1711531005 鄧方晴｜觀察：WeMo app 6.65.0（2026/12/08）<br>「低於 30% 會限速」引自 WeMo 幫助中心〈租車還車須知〉
   </footer>
 </div>
 
@@ -190,7 +194,7 @@ const DATA={
     {id:"TEST-105",dist:780,bat:72,range:48}
   ]},
   B:{zone:true,cars:[
-    {id:"TEST-201",dist:820,bat:64,range:42},
+    {id:"TEST-201",dist:820,bat:64,range:28},
     {id:"TEST-202",dist:960,bat:18,range:12}
   ]},
   C:{zone:false,cars:[]}
@@ -207,7 +211,11 @@ function cond(){
     trip:+$("trip").value,only:$("onlyEnough").checked,sim:$("sim").value};
 }
 function locName(c){return $("loc").selectedOptions[0].textContent.split("：")[0]}
-function condTxt(c){return `${locName(c)}・步行 ${distTxt(c.walk)}內・這趟約 ${c.trip} 公里`}
+function condChips(c,t){
+  const x=[locName(c),`步行 ${distTxt(c.walk)}內`,`這趟 ${c.trip} 公里`];
+  if(t)x.push(t);
+  return `<div class="chips">${x.map(v=>`<span class="chip">${v}</span>`).join("")}</div>`;
+}
 function setStatus(html){$("status").innerHTML=html}
 function setList(html){$("list").innerHTML=html}
 function state(cls,icon,title,body,actions=""){
@@ -216,77 +224,63 @@ function state(cls,icon,title,body,actions=""){
 function act(label,fn,icon,pri){return `<button type="button" class="btn${pri?" pri":""}" data-act="${fn}">${icon?ico(icon):""}${label}</button>`}
 
 function carCard(car,c,stale){
-  const enough=car.range>=c.trip, low=car.bat<LOW;
-  const tags=[];
-  tags.push(enough?`<span class="tag ok">✓ 夠騎這趟（約 ${c.trip} 公里）</span>`:`<span class="tag warn">⚠ 可能不夠騎這趟</span>`);
-  if(low)tags.push(`<span class="tag warn">⚠ 電量低於 ${LOW}%，會限速</span>`);
+  const enough=car.range>=c.trip, low=car.bat<LOW, tags=[];
+  if(!enough)tags.push(`<span class="tag warn">⚠ 可能不夠騎</span>`);
+  if(low)tags.push(`<span class="tag warn">⚠ 低於 ${LOW}% 會限速</span>`);
+  if(enough&&!low)tags.push(`<span class="tag ok">✓ 夠騎</span>`);
   if(stale)tags.push(`<span class="tag old">位置可能已變動</span>`);
   return `<li class="car${stale?" stale":""}">
-    <div class="r1"><span class="id">${car.id}</span><span class="walk">${ico("i-walk").replace('aria-hidden','style="width:18px;height:18px;vertical-align:-3px" aria-hidden')} 離你 ${distTxt(car.dist)}・走約 ${walkMin(car.dist)} 分鐘</span></div>
-    <dl class="kv">
-      <dt>電量</dt><dd><span class="bat" style="--p:${car.bat}"><i aria-hidden="true"></i>${car.bat}%</span></dd>
-      <dt>可騎距離</dt><dd>約 ${car.range} 公里（依目前電量估算）</dd>
-    </dl>
+    <div class="r1"><span class="id">${car.id}</span><span class="walk">${ico("i-walk").replace('aria-hidden','style="width:18px;height:18px;vertical-align:-3px" aria-hidden')} ${distTxt(car.dist)}・走 ${walkMin(car.dist)} 分</span></div>
+    <div class="r2"><span class="bat" style="--p:${car.bat}"><i aria-hidden="true"></i>電量 ${car.bat}%</span><span class="rg">可騎約 ${car.range} 公里</span></div>
     <div class="tags">${tags.join("")}</div>
-    <button type="button" class="btn" data-pick="${car.id}">選這台（示意）</button>
   </li>`;
 }
 
 function run(c){
   lastQuery=c;
   setList("");
-  setStatus(state("load","i-search","查詢中…",`<p>正在查詢 ${condTxt(c)}，請稍候。</p>`));
+  setStatus(state("load","i-search","查詢中…",""));
   setTimeout(()=>{render(c);const r=$("resTitle").getBoundingClientRect();if(r.top>innerHeight*0.6)$("resTitle").scrollIntoView({block:"start",behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});},500);
 }
 
 function render(c){
   const now=new Date();
   if(c.sim==="fail"){
-    setStatus(state("fail","i-fail","查詢失敗：這次沒有取得車輛資料",
-      `<p>不代表附近沒車。可能是網路不穩，或手機自動連到收訊不佳的 Wi-Fi。</p><p class="meta">查詢條件：${condTxt(c)}</p>`,
-      act("重試一次","retry","i-retry",true)));
+    setStatus(state("fail","i-fail","沒有取得車輛資料",`<p>不代表附近沒車，請檢查網路後重試。</p>`,act("重試","retry","i-retry",true)));
     return;
   }
   if(c.sim==="maint"){
-    setStatus(state("fail","i-fail","服務維護中，暫時無法查詢車輛",
-      `<p>維護期間不提供租車，所以這裡不顯示車輛數量。請於維護結束後再查詢。</p><p class="meta">示例公告：全站停機維護（時間以官方公告為準）</p>`,
-      act("維護結束了，重新查詢","retry","i-retry",true)));
+    setStatus(state("fail","i-fail","服務維護中",`<p>維護期間無法租車，結束後再查詢。</p>`,act("重新查詢","retry","i-retry",true)));
     return;
   }
   const d=DATA[c.loc];
   if(!d.zone){
-    setStatus(state("out","i-out","這個位置不在營運範圍，不能在這裡租車或還車",
-      `<p>這不是「附近剛好沒車」。請移動到營運範圍內再查詢。</p><p class="meta">查詢條件：${condTxt(c)}</p>`,
-      act("改用營運範圍內的示範點 A","toA","",true)));
+    setStatus(state("out","i-out","這裡不在營運範圍",`<p>不能租車或還車，不是附近沒車。</p>`,act("改用示範點 A","toA","",true)));
     return;
   }
   const stale=c.sim==="stale";
   const t=new Date(now.getTime()-(stale?25:2)*60000);
   const near=d.cars.filter(x=>x.dist<=c.walk).sort((a,b)=>a.dist-b.dist);
   const shown=c.only?near.filter(x=>x.range>=c.trip):near;
-  const timeTxt=`車輛位置更新於 <b>${hm(t)}</b>（${stale?"25":"2"} 分鐘前）`;
+  const tchip=`${hm(t)} 更新`;
   if(!near.length){
     const nearest=[...d.cars].sort((a,b)=>a.dist-b.dist)[0];
-    const next=c.walk<1000?act("擴大到 1 公里內","widen","",true):"";
-    setStatus(state("empty","i-empty",`步行 ${distTxt(c.walk)}內目前沒有可用車輛`,
-      `<p>你在營運範圍內，只是目前這個範圍沒有可用的車。${nearest?`最近一台在 <b>${distTxt(nearest.dist)}</b> 外（走約 ${walkMin(nearest.dist)} 分鐘）。`:""}</p><p class="meta">查詢條件：${condTxt(c)}｜${timeTxt}</p>`,
-      next+act("改查詢條件","edit")));
+    const next=c.walk<1000?act("擴大到 1 公里","widen","",true):"";
+    setStatus(state("empty","i-empty",`步行 ${distTxt(c.walk)}內沒有車`,
+      `${nearest?`<p>最近一台在 ${distTxt(nearest.dist)}（走 ${walkMin(nearest.dist)} 分）。</p>`:""}${condChips(c,tchip)}`,
+      next+act("改條件","edit")));
     return;
   }
   if(!shown.length){
-    setStatus(state("empty","i-empty",`附近有 ${near.length} 台車，但可騎距離都不到 ${c.trip} 公里`,
-      `<p>因為勾選了「只顯示電量夠騎這趟的車」，所以沒有列出。</p><p class="meta">查詢條件：${condTxt(c)}｜${timeTxt}</p>`,
-      act("取消「只顯示夠騎的車」","unonly","",true)+act("改查詢條件","edit")));
+    setStatus(state("empty","i-empty",`附近 ${near.length} 台都不夠騎 ${c.trip} 公里`,condChips(c,tchip),
+      act("顯示全部車輛","unonly","",true)+act("改條件","edit")));
     return;
   }
-  const enoughN=shown.filter(x=>x.range>=c.trip).length, lowN=shown.filter(x=>x.bat<LOW).length;
+  const enoughN=shown.filter(x=>x.range>=c.trip).length;
   if(stale){
-    setStatus(state("old","i-old","資料可能過舊：位置是 25 分鐘前的",
-      `<p>以下 ${shown.length} 台車可能已被租走或移動，請重新整理後再走過去。</p><p class="meta">${timeTxt}｜查詢條件：${condTxt(c)}</p>`,
-      act("重新整理資料","retry","i-retry",true)));
+    setStatus(state("old","i-old","資料是 25 分鐘前的",`<p>車可能已被租走，請重新整理。</p>${condChips(c,tchip)}`,act("重新整理","retry","i-retry",true)));
   }else{
-    setStatus(state("ok","i-ok",`找到 ${shown.length} 台，其中 ${enoughN} 台夠騎這趟`,
-      `${lowN?`<p>其中 ${lowN} 台電量低於 ${LOW}%，騎乘時會限速（卡片有標示）。</p>`:""}<p class="meta">依步行距離由近到遠排列｜${timeTxt}｜查詢條件：${condTxt(c)}</p>`));
+    setStatus(state("ok","i-ok",`找到 ${shown.length} 台・${enoughN} 台夠騎`,condChips(c,tchip)));
   }
   setList(`<ol class="cars" aria-label="附近車輛，由近到遠">${shown.map(x=>carCard(x,c,stale)).join("")}</ol>`);
 }
