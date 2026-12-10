@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#5B43EF">
-<title>印記｜耗材領用回報 W10 v2</title>
+<title>印記｜耗材領用回報 W10 v3</title>
 <style>
   :root{
     --brand:#5B43EF; --brand-d:#4630D6; --brand-soft:#EEEBFF;
@@ -142,6 +142,9 @@
   .draftBadge[hidden],.dinfo[hidden]{display:none}
   .dtag{display:inline-block;margin-right:8px;padding:2px 10px;border-radius:999px;background:#7A4B00;color:#fff;font-size:16px}
   .dinfo{margin-top:8px;color:#7A4B00;font-weight:700}
+  .draftBadge .dbtn{display:block;width:100%;min-height:48px;margin-top:10px;border-radius:999px;border:1.5px solid #7A4B00;background:#fff;color:#7A4B00;font:inherit;font-weight:700;cursor:pointer}
+  .draftBadge .dbtn:focus-visible{outline:3px solid #CA7300;outline-offset:2px}
+  .draftBadge .dsub{display:block;margin-top:4px;font-weight:500}
   .photo:has(#photo:focus-visible) .pick{outline:3px solid #CA7300;outline-offset:2px}
   h2[tabindex="-1"]:focus,h2[tabindex="-1"]:focus-visible{outline:3px solid #CA7300;outline-offset:4px;border-radius:6px}
   .savebar{margin:16px 20px 0;padding:14px 16px;border-radius:16px;border:1.5px dashed var(--line);background:#fff}
@@ -190,7 +193,7 @@
       <path d="M55 82q7 6 14 0" stroke="#1B1B24" stroke-width="3" fill="none" stroke-linecap="round"/>
     </svg>
   </div>
-  <p class="notice">全部為模擬資料，只存在本次開啟的頁面，重新整理即清空；不會真正送出或扣減公司庫存。</p>
+  <p class="notice">全部為模擬資料：回報與庫存只存在本次開啟的頁面，重新整理即清空；未送出的填寫內容會自動暫存在這支手機 1 小時。不會真正送出或扣減公司庫存。</p>
 </div>
 
 <nav class="anchors" aria-label="本頁區域"><div class="in">
@@ -209,7 +212,7 @@
       <div class="split"><div>共用庫存<b id="mStock">—</b></div><div>本次已回報<b id="mDone">0 筆</b></div></div>
     </div>
     <div class="load" id="loadState" role="status" hidden></div>
-    <div class="draftBadge" id="draftBadge" hidden><span class="dtag">草稿・尚未送出</span><span id="draftBadgeText"></span></div>
+    <div class="draftBadge" id="draftBadge" hidden><span class="dtag">草稿・尚未送出</span><span id="draftBadgeText"></span><span class="dsub">填寫內容會自動暫存在這支手機；照片不保存，要按「送出領用回報」才算完成。</span><button class="dbtn" id="draftDel" type="button">捨棄草稿</button></div>
 
     <p class="lockNote" id="lockNote" hidden>這筆回報已送出，欄位已鎖定。要修改請到<a href="#result">本次結果</a>按「修改這筆回報」；要回報下一筆請按「再回報一筆」。</p>
     <form id="f" novalidate>
@@ -257,11 +260,11 @@
       </div>
 
       <div class="savebar" aria-labelledby="draftTitle">
-        <p id="draftTitle" style="font-weight:700">回報草稿（照片不保存）</p>
-        <div class="row"><button class="secondary" id="draftSave" type="button">儲存草稿</button><button class="secondary" id="draftDel" type="button" hidden>刪除草稿</button></div>
+        <p id="draftTitle" style="font-weight:700">自動暫存（照片不保存）</p>
+        
         <p class="dinfo" id="draftInfo" hidden></p>
         <p class="smsg" id="draftMsg" role="status"></p>
-        <p class="hint">填到一半要離開時按「儲存草稿」，1 小時內重新開啟同一網址會自動帶回。草稿不是回報，要按「送出領用回報」才算完成。<a href="#privacy">資料存在哪裡？</a></p>
+        <p class="hint">填寫時會自動暫存；不小心關掉或離開頁面，1 小時內重新開啟同一網址會自動帶回。草稿不是回報，要按「送出領用回報」才算完成。<a href="#privacy">資料存在哪裡？</a></p>
       </div>
       <p class="banner" id="banner" role="alert"></p>
       <button class="primary" id="submitBtn" type="submit">送出領用回報</button>
@@ -295,7 +298,7 @@
           <label class="check"><input type="radio" name="sendMode" value="fail">模擬連線失敗（可重試）</label>
           <label class="check"><input type="radio" name="sendMode" value="conflict">模擬轉數衝突（同事剛回報較新轉數）</label>
         </fieldset>
-        <label class="check"><input id="failWrite" type="checkbox">下一次儲存草稿或記住身分時模擬寫入失敗（教學模擬）</label>
+        <label class="check"><input id="failWrite" type="checkbox">下一次自動暫存或記住身分時模擬寫入失敗（教學模擬）</label>
         <button class="secondary" id="mkBroken" type="button">製造損壞的草稿（教學模擬）</button>
         <button class="secondary" id="mkExpired" type="button">讓草稿立即過期（教學模擬）</button>
         <p>損壞與過期按下後，請重新整理頁面觀察提示。</p>
@@ -313,14 +316,14 @@
       <h3 style="font-size:17px">這支手機記住了什麼？</h3>
       <table>
         <tr><th>存放位置</th><td>這支手機、這個瀏覽器的 localStorage，只屬於來源 <code id="originText">—</code>。換瀏覽器、換手機或換網址都看不到；不會上傳到公司或雲端。</td></tr>
-        <tr><th>回報草稿</th><td>key <code>inkreport.draft.v1</code>：機台、身分、姓名、品項、數量、黑白／彩色轉數、更換原因、備註。另記錄草稿建立與最後儲存的日期時間。<b>1 小時</b>後失效（換完耗材到回報通常在一小時內，超過就要重看計數器）；送出成功會自動刪除。<br><span id="draftState">—</span></td></tr>
+        <tr><th>回報草稿</th><td>key <code>inkreport.draft.v1</code>：機台、身分、姓名、品項、數量、黑白／彩色轉數、更換原因、備註。填寫時自動暫存（停止輸入約 1 秒後，以及離開頁面時），另記錄草稿建立與最後暫存的日期時間。格式不符的欄位不暫存。<b>1 小時</b>後失效（換完耗材到回報通常在一小時內，超過就要重看計數器）；送出成功會自動刪除。<br><span id="draftState">—</span></td></tr>
         <tr><th>記住身分</th><td>key <code>inkreport.pref.v1</code>：身分與姓名。<b>7 天</b>後失效。<br><span id="prefState">—</span></td></tr>
         <tr><th>不保存</th><td>計數器照片、已送出的回報、庫存數字。</td></tr>
         <tr><th>期限檢查</th><td>每次開啟頁面時檢查；過期或格式損壞會自動移除並提示。</td></tr>
         <tr><th>共用裝置風險</th><td>草稿與記住的身分含有姓名。公用或共用手機請不要勾選「記住」，用完請刪除。同一網站來源的其他頁面程式也讀得到這些資料，所以不存電話、密碼等個資。</td></tr>
         <tr><th>清除方式</th><td>按下方按鈕只刪除本功能的資料，不影響其他網站。也可在 iPhone「設定 → App → Safari → 進階 → 網站資料」刪除此網站資料。</td></tr>
       </table>
-      <button class="secondary" id="pDraftDel" type="button">刪除草稿</button>
+      <button class="secondary" id="pDraftDel" type="button">捨棄草稿</button>
       <button class="secondary" id="pPrefDel" type="button">清除記住的身分</button>
       <p class="smsg" id="privMsg" role="status"></p>
     </div>
@@ -343,7 +346,7 @@
       <button class="secondary" id="delCancel" type="button">取消</button>
     </div>
   </div>
-  <footer>行動平台設計與管理 W10 v2（2026/11/16）　所有機台、耗材與人名皆為虛構</footer>
+  <footer>行動平台設計與管理 W10 v3（2026/12/10）　所有機台、耗材與人名皆為虛構</footer>
 </div>
 
 <script>
@@ -608,38 +611,48 @@ function refreshPrivacy(){
   $("pDraftDel").disabled=d.state!=="ok";$("pPrefDel").disabled=p.state!=="ok";
   $("draftDel").hidden=d.state!=="ok";
   const show=d.state==="ok"&&d.data.machineId===machine&&!current;
-  const t=show?`建立於 ${fmtFull(d.data.createdAt)}；最後儲存 ${fmtTime(d.data.savedAt)}；${fmtTime(d.data.expiresAt)} 失效`:"";
+  const t=show?`建立於 ${fmtFull(d.data.createdAt)}；最後自動暫存 ${fmtTime(d.data.savedAt)}；${fmtTime(d.data.expiresAt)} 失效`:"";
   $("draftBadge").hidden=!show;$("draftBadgeText").textContent=t;
   $("draftInfo").hidden=!show;$("draftInfo").textContent=show?`這是草稿，尚未送出。${t}。`:"";
 }
-/* 驗證草稿：只檢查已填的欄位；不合規則就不寫入，舊草稿保持不變 */
-function validateDraft(){
-  clearErr();
-  const name=$("name").value.trim(),q=$("qty").value.trim(),bw=$("bw").value.trim(),cc=$("color").value.trim(),st=STOCK();
-  if(!role)$("e-role").textContent="儲存草稿至少要選身分。";
-  else if(!name)$("e-role").textContent="儲存草稿至少要填姓名。";
-  else if([...name].length>NAME_MAX)$("e-role").textContent=`姓名最多 ${NAME_MAX} 字，目前 ${[...name].length} 字。`;
-  const nm=[];
-  if(!/^\d+$/.test(q)||+q<1)nm.push("數量請填 1 以上的整數。");
-  else if(item&&st[item]&&+q>st[item].qty)nm.push(`庫存只剩 ${st[item].qty}，請確認數量。`);
-  const chk=(v,k,lb)=>v===""?"":!/^\d+$/.test(v)?`${lb}轉數請填 0 以上的整數。`:v.replace(/^0+(?=\d)/,"").length>DIGITS_MAX?`${lb}轉數最多 ${DIGITS_MAX} 位數。`:+v<latest(k)?`${lb}轉數不可小於此機台最近紀錄 ${fmt(latest(k))}。`:"";
-  [chk(bw,0,"黑白"),chk(cc,1,"彩色")].forEach(m=>m&&nm.push(m));
-  if(nm.length)$("e-num").textContent=nm.join(" ");
-  const rl=[...$("remark").value].length;if(rl>REMARK_MAX)$("e-remark").textContent=`備註最多 ${REMARK_MAX} 字，目前 ${rl} 字，請刪減。`;
-  return ["e-role","e-num","e-remark"].filter(i=>$(i).textContent);
+/* W10 v3：自動暫存（使用者實測回饋：手動「儲存草稿」在最下方不直覺） */
+let autoT=null;
+function hasContent(){
+  const nm=$("name").value.trim(),q=$("qty").value.trim();
+  return !!(item||$("bw").value.trim()||$("color").value.trim()||$("remark").value.trim()||(q&&q!=="1")||(nm&&!$("prefChk").checked));
 }
-$("draftSave").onclick=()=>{
-  if(locked())return;if(!$("loadState").classList.contains("error")||M)$("loadState").hidden=true;
-  const errs=validateDraft();
-  const had=storeRead(KEYS.draft,checkDraft).state==="ok";
-  if(errs.length){smsg("draftMsg",`草稿沒有儲存：還有 ${errs.length} 處不符規則。${had?"原本的草稿保持不變。":""}`,"error");$(errs[0]).closest(".block").scrollIntoView({block:"start"});return}
-  const now=Date.now(),old=storeRead(KEYS.draft,checkDraft);
-  const createdAt=old.state==="ok"&&old.data.machineId===machine?old.data.createdAt:now;
-  const d={v:1,createdAt,machineId:machine,role,name:$("name").value.trim(),item,qty:$("qty").value.trim(),bw:$("bw").value.trim(),color:$("color").value.trim(),reason:isToner(item)?"":reason,remark:$("remark").value,savedAt:now,expiresAt:now+TTL.draft};
+function topNotice(text,err){const ls=$("loadState");ls.hidden=false;ls.className="load"+(err?" error":"");ls.innerHTML=`${esc(text)}<a href="#draftTitle">查看說明</a>`}
+function autoSave(){
+  clearTimeout(autoT);autoT=null;
+  if(locked())return;
+  const old=storeRead(KEYS.draft,checkDraft);
+  if(!hasContent()){
+    if(old.state==="ok"&&old.data.machineId===machine){storeRemove(KEYS.draft);smsg("draftMsg","畫面已清空，暫存的草稿也一併移除。","ok");refreshPrivacy()}
+    return;
+  }
+  const notes=[];
+  let name=$("name").value.trim();if([...name].length>NAME_MAX){name="";notes.push("姓名")}
+  let q=$("qty").value.trim();if(q!==""&&!/^\d{1,9}$/.test(q)){q="";notes.push("數量")}
+  const num=(v,lb)=>{v=v.trim();if(v===""||/^\d{1,9}$/.test(v))return v;notes.push(lb+"轉數");return ""};
+  const bw=num($("bw").value,"黑白"),cc=num($("color").value,"彩色");
+  let remark=$("remark").value;if([...remark].length>REMARK_MAX){remark=[...remark].slice(0,REMARK_MAX).join("");notes.push(`備註第 ${REMARK_MAX} 字以後`)}
+  const now=Date.now(),createdAt=old.state==="ok"&&old.data.machineId===machine?old.data.createdAt:now;
+  const d={v:1,createdAt,machineId:machine,role,name,item,qty:q,bw,color:cc,reason:isToner(item)?"":reason,remark,savedAt:now,expiresAt:now+TTL.draft};
   const r=storeWrite(KEYS.draft,d);
-  if(!r.ok){smsg("draftMsg",`草稿尚未保存：${r.reason}。畫面上的內容都還在，請稍後再按一次。${had?"原本的草稿保持不變。":""}`,"error");refreshPrivacy();return}
-  smsg("draftMsg",`已儲存草稿（${fmtTime(now)}），尚未送出；${fmtTime(d.expiresAt)} 前重新開啟會自動帶回。照片不會保存。`,"ok");refreshPrivacy();
-};
+  if(!r.ok){
+    const m=`自動暫存失敗：${r.reason}。畫面上的內容都還在，可以直接送出；${old.state==="ok"?"上一次暫存的草稿保持不變。":"目前沒有暫存。"}`;
+    smsg("draftMsg",m,"error");topNotice(m,true);refreshPrivacy();return;
+  }
+  if($("loadState").classList.contains("error")&&M)$("loadState").hidden=true;
+  smsg("draftMsg",`已自動暫存（${fmtTime(now)}），尚未送出；照片不會保存。${notes.length?notes.join("、")+"格式不符，這幾欄暫不保存。":""}`,"ok");
+  refreshPrivacy();
+}
+function scheduleSave(){if(locked())return;clearTimeout(autoT);autoT=setTimeout(autoSave,800)}
+$("f").addEventListener("input",scheduleSave);
+$("f").addEventListener("change",scheduleSave);
+$("f").addEventListener("click",e=>{if(e.target.closest("button:not(#submitBtn)"))scheduleSave()});
+addEventListener("pagehide",()=>{if(autoT)autoSave()});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&autoT)autoSave()});
 function restoreOnce(){
   if(restoreOnce.done)return;restoreOnce.done=true;
   const p=storeRead(KEYS.pref,checkPref);
@@ -656,7 +669,8 @@ function restoreOnce(){
     if(o.item&&STOCK()[o.item]&&STOCK()[o.item].qty>0)item=o.item;else if(o.item)notes.push(`${o.item}目前沒有庫存，品項未帶入`);
     $("qty").value=o.qty||"1";$("bw").value=o.bw;$("color").value=o.color;reason=item&&!isToner(item)?o.reason:"";
     $("remark").value=o.remark;$("remarkCount").textContent=`${[...o.remark].length}／${REMARK_MAX}`;$("reasonWrap").hidden=!item||isToner(item);
-    smsg("draftMsg",`已恢復草稿（尚未送出），建立於 ${fmtFull(o.createdAt)}，${fmtTime(o.expiresAt)} 失效。照片需要重新拍攝，確認後請按「送出領用回報」。${notes.length?notes.join("；")+"。":""}`,"ok");
+    smsg("draftMsg",`已恢復上次未送出的內容（草稿建立於 ${fmtFull(o.createdAt)}，${fmtTime(o.expiresAt)} 失效）。照片需要重新拍攝，確認後請按「送出領用回報」。${notes.length?notes.join("；")+"。":""}`,"ok");
+    topNotice(`已恢復上次未送出的內容；照片需要重新拍攝。${notes.length?notes.join("；")+"。":""}`,false);
   }
   const dm=$("draftMsg").textContent;
   if(dm&&$("draftMsg").classList.contains("error")){const ls=$("loadState");ls.hidden=false;ls.className="load"+($("draftMsg").classList.contains("error")?" error":"");ls.innerHTML=`${esc(dm.split("。")[0])}。<a href="#draftTitle">查看草稿說明</a>`}
@@ -681,8 +695,8 @@ $("prefChk").onchange=()=>{
 let delTarget=null,delReturn=null;
 function askDelete(which,from){
   delTarget=which;delReturn=from;
-  $("delTitle").textContent=which==="draft"?"刪除草稿？":"清除記住的身分？";
-  $("delText").textContent=which==="draft"?"只刪除存在這支手機的草稿（inkreport.draft.v1），刪除後重新整理不會再帶回。畫面上已填的內容不會被清空。":"只刪除記住的身分與姓名（inkreport.pref.v1），下次開啟需要重新選擇。";
+  $("delTitle").textContent=which==="draft"?"捨棄草稿？":"清除記住的身分？";
+  $("delText").textContent=which==="draft"?"會清空目前填到一半的內容（記住的身分除外），並刪除存在這支手機的草稿（inkreport.draft.v1）。重新整理後不會再帶回。":"只刪除記住的身分與姓名（inkreport.pref.v1），下次開啟需要重新選擇。";
   $("delBox").hidden=false;$("delTitle").focus();
 }
 $("delCancel").onclick=()=>{
@@ -694,17 +708,22 @@ $("delCancel").onclick=()=>{
 };
 $("delOk").onclick=()=>{
   const key=delTarget==="draft"?KEYS.draft:KEYS.pref,ok=storeRemove(key);
+  if(delTarget==="draft"&&ok&&!current){clearTimeout(autoT);autoT=null;
+    ["bw","color","remark"].forEach(id=>$(id).value="");$("qty").value="1";item="";reason="";photoFile=null;$("photo").value="";
+    $("thumb").innerHTML=$("thumb").dataset.def;$("photoName").textContent="尚未附照片";$("remarkCount").textContent=`0／${REMARK_MAX}`;$("reasonWrap").hidden=true;
+    if(!$("prefChk").checked){role="";$("name").value=""}
+    if(!$("loadState").classList.contains("error"))$("loadState").hidden=true;renderAll();}
   $("delBox").hidden=true;
   const where=delTarget==="draft"&&delReturn===$("draftDel")?"draftMsg":delReturn===$("prefChk")?"prefMsg":"privMsg";
   if(delTarget==="pref")$("prefChk").checked=!ok;
-  smsg(where,ok?(delTarget==="draft"?"已刪除草稿，重新整理後不會再帶回。":"已清除記住的身分。"):"刪除失敗：瀏覽器拒絕操作，資料可能仍在。",ok?"ok":"error");
-  refreshPrivacy();(delReturn&&!delReturn.hidden&&!delReturn.disabled?delReturn:$("privacy")).focus();delTarget=null;
+  smsg(where,ok?(delTarget==="draft"?"已捨棄草稿並清空未送出的內容，重新整理後不會再帶回。":"已清除記住的身分。"):"刪除失敗：瀏覽器拒絕操作，資料可能仍在。",ok?"ok":"error");
+  refreshPrivacy();(delReturn&&delReturn.offsetParent&&!delReturn.disabled?delReturn:delReturn===$("draftDel")?$("reportTitle"):$("privacy")).focus();delTarget=null;
 };
 $("draftDel").onclick=()=>askDelete("draft",$("draftDel"));
 $("pDraftDel").onclick=()=>askDelete("draft",$("pDraftDel"));
 $("pPrefDel").onclick=()=>askDelete("pref",$("pPrefDel"));
-$("mkBroken").onclick=()=>{try{localStorage.setItem(KEYS.draft,'{"v":1,"machineId":"MFP-01","name":"王小明","bw":"137');smsg("privMsg","已寫入一份格式損壞的草稿（教學模擬）。請重新整理頁面。","ok")}catch(e){smsg("privMsg","無法寫入測試資料。","error")}refreshPrivacy()};
-$("mkExpired").onclick=()=>{const d=storeRead(KEYS.draft,checkDraft);if(d.state!=="ok"){smsg("privMsg","目前沒有可設為過期的草稿，請先儲存一份草稿。","error");return}
+$("mkBroken").onclick=()=>{clearTimeout(autoT);autoT=null;try{localStorage.setItem(KEYS.draft,'{"v":1,"machineId":"MFP-01","name":"王小明","bw":"137');smsg("privMsg","已寫入一份格式損壞的草稿（教學模擬）。請重新整理頁面。","ok")}catch(e){smsg("privMsg","無法寫入測試資料。","error")}refreshPrivacy()};
+$("mkExpired").onclick=()=>{clearTimeout(autoT);autoT=null;const d=storeRead(KEYS.draft,checkDraft);if(d.state!=="ok"){smsg("privMsg","目前沒有可設為過期的草稿，請先填寫一些內容讓它自動暫存。","error");return}
   d.data.createdAt-=TTL.draft+60000;d.data.savedAt=d.data.createdAt;d.data.expiresAt=Date.now()-60000;try{localStorage.setItem(KEYS.draft,JSON.stringify(d.data));smsg("privMsg","已把草稿時間改成 1 小時前（教學模擬）。請重新整理頁面。","ok")}catch(e){smsg("privMsg","無法寫入測試資料。","error")}refreshPrivacy()};
 /* 期中評語：對話框開啟時，Tab 只在對話框內循環，不跑到背後的頁面 */
 document.addEventListener("keydown",e=>{
