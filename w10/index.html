@@ -695,7 +695,7 @@ $("prefChk").onchange=()=>{
 let delTarget=null,delReturn=null;
 function askDelete(which,from){
   delTarget=which;delReturn=from;
-  $("delTitle").textContent=which==="draft"?"捨棄草稿？":"清除記住的身分？";
+  $("delTitle").textContent=which==="draft"?"捨棄草稿？":"清除記住的身分？";$("delOk").textContent=which==="draft"?"確定捨棄":"確定清除";
   $("delText").textContent=which==="draft"?"會清空目前填到一半的內容（記住的身分除外），並刪除存在這支手機的草稿（inkreport.draft.v1）。重新整理後不會再帶回。":"只刪除記住的身分與姓名（inkreport.pref.v1），下次開啟需要重新選擇。";
   $("delBox").hidden=false;$("delTitle").focus();
 }
