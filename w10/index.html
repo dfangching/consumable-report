@@ -624,7 +624,8 @@ function hasContent(){
 function topNotice(text,err){const ls=$("loadState");ls.hidden=false;ls.className="load"+(err?" error":"");ls.innerHTML=`${esc(text)}<a href="#draftTitle">查看說明</a>`}
 function autoSave(){
   clearTimeout(autoT);autoT=null;
-  if(locked())return;
+  if(current||!M)return;
+  if(busy||loading){autoT=setTimeout(autoSave,800);return}  // 送出處理中：等結束再存（送出失敗時內容仍會被暫存）
   const old=storeRead(KEYS.draft,checkDraft);
   if(!hasContent()){
     if(old.state==="ok"&&old.data.machineId===machine){storeRemove(KEYS.draft);smsg("draftMsg","畫面已清空，暫存的草稿也一併移除。","ok");refreshPrivacy()}
@@ -635,7 +636,7 @@ function autoSave(){
   let q=$("qty").value.trim();if(q!==""&&!/^\d{1,9}$/.test(q)){q="";notes.push("數量")}
   const num=(v,lb)=>{v=v.trim();if(v===""||/^\d{1,9}$/.test(v))return v;notes.push(lb+"轉數");return ""};
   const bw=num($("bw").value,"黑白"),cc=num($("color").value,"彩色");
-  let remark=$("remark").value;if([...remark].length>REMARK_MAX){remark=[...remark].slice(0,REMARK_MAX).join("");notes.push(`備註第 ${REMARK_MAX} 字以後`)}
+  let remark=$("remark").value,cut=false;if([...remark].length>REMARK_MAX){remark=[...remark].slice(0,REMARK_MAX).join("");cut=true}
   const now=Date.now(),createdAt=old.state==="ok"&&old.data.machineId===machine?old.data.createdAt:now;
   const d={v:1,createdAt,machineId:machine,role,name,item,qty:q,bw,color:cc,reason:isToner(item)?"":reason,remark,savedAt:now,expiresAt:now+TTL.draft};
   const r=storeWrite(KEYS.draft,d);
@@ -644,10 +645,10 @@ function autoSave(){
     smsg("draftMsg",m,"error");topNotice(m,true);refreshPrivacy();return;
   }
   if($("loadState").classList.contains("error")&&M)$("loadState").hidden=true;
-  smsg("draftMsg",`已自動暫存（${fmtTime(now)}），尚未送出；照片不會保存。${notes.length?notes.join("、")+"格式不符，這幾欄暫不保存。":""}`,"ok");
+  smsg("draftMsg",`已自動暫存（${fmtTime(now)}），尚未送出；照片不會保存。${notes.length?notes.join("、")+"格式不符，這幾欄暫不保存。":""}${cut?`備註超過 ${REMARK_MAX} 字，只暫存前 ${REMARK_MAX} 字。`:""}`,"ok");
   refreshPrivacy();
 }
-function scheduleSave(){if(locked())return;clearTimeout(autoT);autoT=setTimeout(autoSave,800)}
+function scheduleSave(){if(current||!M)return;clearTimeout(autoT);autoT=setTimeout(autoSave,800)}
 $("f").addEventListener("input",scheduleSave);
 $("f").addEventListener("change",scheduleSave);
 $("f").addEventListener("click",e=>{if(e.target.closest("button:not(#submitBtn)"))scheduleSave()});
