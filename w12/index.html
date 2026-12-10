@@ -7,136 +7,135 @@
 <style>
 :root{
   --ink:#16302f;--sub:#4a5f5e;--line:#c9d6d4;--bg:#f4f7f6;--card:#fff;
-  --pri:#0f5e5a;--pri-d:#0a4542;--acc:#b85c00;--acc-bg:#fff3e3;
+  --pri:#0f5e5a;--pri-d:#0a4542;--acc-bg:#fff3e3;
   --ok:#1d6b3f;--ok-bg:#e5f4ea;--warn:#8a4b00;--warn-bg:#fff1dc;--bad:#a3262a;--bad-bg:#fdeaea;
   --old:#5b5f66;--old-bg:#eceef1;--focus:#CA7300;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
-.wrap{max-width:480px;margin:0 auto;padding:0 16px 32px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+.wrap{max-width:480px;margin:0 auto;padding:0 16px 28px}
 .skip{position:absolute;left:8px;top:-60px;background:#fff;padding:10px 14px;border-radius:8px;z-index:9}
 .skip:focus{top:8px}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-header.top{display:flex;align-items:center;gap:10px;padding:14px 0 6px}
-.logo{width:40px;height:40px;border-radius:12px;background:var(--pri);display:grid;place-items:center;flex:none}
-.logo svg{width:26px;height:26px}
-header.top h1{font-size:1.15rem;margin:0;line-height:1.3}
-header.top p{margin:0;font-size:.78rem;color:var(--sub)}
-.note{font-size:.78rem;color:var(--sub);background:#e9efee;border-radius:8px;padding:6px 10px;margin:4px 0 12px}
-.task{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-.task h2{font-size:1.05rem;margin:0 0 2px}
-.task .lead{margin:0 0 10px;font-size:.88rem;color:var(--sub)}
-.field{margin:10px 0}
-.field>label,.field legend{display:block;font-weight:700;font-size:.92rem;margin-bottom:4px;padding:0}
-fieldset{border:0;margin:10px 0;padding:0;min-width:0}
-select{width:100%;min-height:48px;font:inherit;padding:8px 10px;border:1.5px solid #8fa7a4;border-radius:10px;background:#fff;color:var(--ink)}
+header.top{display:flex;align-items:center;gap:10px;padding:12px 0 4px}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--pri);display:grid;place-items:center;flex:none;color:#fff}
+.logo svg{width:24px;height:24px}
+header.top h1{font-size:1.1rem;margin:0;line-height:1.25}
+header.top p{margin:0;font-size:.76rem;color:var(--sub)}
+h2.task{font-size:1.02rem;margin:8px 0 6px}
+.cond{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cond .full{grid-column:1/-1}
+.cond label,.cond legend{display:block;font-size:.8rem;font-weight:700;color:var(--sub);margin-bottom:3px;padding:0}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+select{width:100%;min-height:44px;font:inherit;font-size:.95rem;padding:6px 8px;border:1.5px solid #8fa7a4;border-radius:10px;background:#fff;color:var(--ink)}
 .seg{display:flex;gap:6px}
-.seg label{flex:1;position:relative}
+.seg label{flex:1;position:relative;margin:0}
 .seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.seg span{display:flex;align-items:center;justify-content:center;min-height:48px;border:1.5px solid #8fa7a4;border-radius:10px;background:#fff;font-weight:600}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:44px;border:1.5px solid #8fa7a4;border-radius:10px;background:#fff;font-weight:600;font-size:.92rem;color:var(--ink)}
 .seg input:checked+span{background:var(--pri);border-color:var(--pri);color:#fff}
 .seg input:checked+span::before{content:"✓ ";white-space:pre}
 .seg input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
-.chk{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;font-weight:600}
-.chk input{width:24px;height:24px;flex:none;accent-color:var(--pri)}
-.hint{font-size:.8rem;color:var(--sub);margin:2px 0 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;min-width:44px;padding:10px 16px;border-radius:12px;border:1.5px solid var(--pri);background:#fff;color:var(--pri);font:inherit;font-weight:700;cursor:pointer}
-.btn.pri{background:var(--pri);color:#fff;width:100%;font-size:1.05rem}
-.btn.pri:hover{background:var(--pri-d)}
+.chk{display:flex;align-items:center;gap:8px;min-height:44px;font-size:.92rem;font-weight:600;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--pri)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--pri);background:#fff;color:var(--pri);font:inherit;font-weight:700;cursor:pointer}
+.btn.pri{background:var(--pri);color:#fff}
 .btn svg{width:20px;height:20px;flex:none}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.btns .btn{flex:1 1 140px}
-details.teach{margin:12px 0 0;border:1px dashed #9db3b0;border-radius:10px;padding:0 12px}
-details.teach summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:.88rem;font-weight:700;color:var(--sub)}
-section.res{margin-top:16px}
-.res-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
-.res-h h2{font-size:1.05rem;margin:0}
-.state{border-radius:14px;padding:14px;margin:8px 0;border:1.5px solid var(--line);background:#fff}
-.state .sh{display:flex;gap:10px;align-items:flex-start}
-.state .sh svg{width:28px;height:28px;flex:none;margin-top:2px}
-.state h3{margin:0;font-size:1.02rem;line-height:1.4}
-.state p{margin:4px 0 0;font-size:.92rem}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.btns .btn{flex:1 1 130px}
+#go{width:100%;margin-top:8px}
+/* 地圖 */
+.mapbox{position:relative;margin-top:10px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#e8eeec;aspect-ratio:358/280}
+.mapbox svg.map{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;transform:translate(-50%,-100%);width:48px;height:48px;padding:0;border:0;background:none;cursor:pointer}
+.pin .b{display:flex;align-items:center;justify-content:center;width:46px;height:34px;border-radius:12px;background:#fff;border:2.5px solid var(--pri);color:var(--pri);font-weight:800;font-size:.86rem;box-shadow:0 2px 4px rgba(0,0,0,.18);position:relative}
+.pin .b::after{content:"";position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);border:7px solid transparent;border-top-color:inherit;border-bottom:0}
+.pin.low .b{border-color:var(--warn);color:var(--warn);border-style:dashed}
+.pin.low .b::before{content:"⚡";font-size:.7rem;margin-right:1px}
+.pin.sel .b{background:var(--pri);color:#fff;border-style:solid;border-color:var(--pri)}
+.pin.far{opacity:.45}
+.pin.stale .b{border-color:var(--old);color:var(--old)}
+.me{position:absolute;z-index:1;width:18px;height:18px;border-radius:50%;background:#2563eb;border:3px solid #fff;box-shadow:0 0 0 2px #2563eb;transform:translate(-50%,-50%)}
+.legend{position:absolute;left:8px;top:8px;background:rgba(255,255,255,.92);border-radius:8px;padding:3px 8px;font-size:.74rem;color:var(--sub);font-weight:600}
+.mapcard{position:absolute;z-index:3;left:10px;right:10px;bottom:10px;border-radius:14px;padding:10px 12px;border:1.5px solid var(--line);background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+/* 狀態卡 */
+.state .sh{display:flex;gap:8px;align-items:flex-start}
+.state .sh>svg{width:24px;height:24px;flex:none;margin-top:1px}
+.state h3{margin:0;font-size:.98rem;line-height:1.35}
+.state p{margin:3px 0 0;font-size:.88rem}
 .state.ok{border-color:#9fd0b2;background:var(--ok-bg)}
-.state.empty{border-color:#9db3b0;background:#eef4f3}
+.state.empty{border-color:#9db3b0;background:#f1f6f5}
 .state.out{border-color:#e0b36f;background:var(--warn-bg)}
 .state.fail{border-color:#e3a1a3;background:var(--bad-bg)}
 .state.old{border-color:#b9bec6;background:var(--old-bg)}
-.state.load{background:#fff}
-.meta{font-size:.84rem;color:var(--sub);margin:6px 0 0}
-.meta b{color:var(--ink)}
-ol.cars{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
-.car{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.car.stale{background:#f6f7f9;border-style:dashed}
-.car .r1{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.car .id{font-weight:700;font-size:1rem}
-.car .walk{font-weight:700;color:var(--pri);white-space:nowrap}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:8px 0 0;font-size:.92rem}
-.kv dt{color:var(--sub)}
-.kv dd{margin:0;font-weight:600}
-.bat{display:inline-flex;align-items:center;gap:6px}
-.bat i{display:inline-block;width:30px;height:14px;border:2px solid currentColor;border-radius:3px;position:relative}
-.bat i::after{content:"";position:absolute;left:1px;top:1px;bottom:1px;width:calc(var(--p)*0.25px);max-width:24px;background:currentColor;border-radius:1px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.tag{display:inline-flex;align-items:center;gap:4px;font-size:.82rem;font-weight:700;border-radius:999px;padding:3px 10px;border:1px solid}
+.state .btns .btn{min-height:44px;padding:6px 10px;font-size:.9rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:.76rem;color:var(--sub);background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+/* 清單 */
+.listh{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 6px}
+.listh h2{font-size:1rem;margin:0}
+.listh span{font-size:.8rem;color:var(--sub)}
+#status{margin-top:10px}
+#status .state{border-radius:14px;padding:10px 12px;border:1.5px solid var(--line)}
+ol.cars{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.row{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;font:inherit;color:var(--ink);cursor:pointer;min-height:44px}
+.row[aria-pressed="true"]{border:2.5px solid var(--pri);box-shadow:0 0 0 3px #d6e9e7}
+.row.stale{background:#f6f7f9;border-style:dashed}
+.row .r1{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.row .id{font-weight:700}
+.row .walk{font-weight:700;color:var(--pri);white-space:nowrap}
+.row .r2{display:flex;gap:12px;flex-wrap:wrap;margin-top:3px;font-weight:600}
+.row .r2 .rg{color:var(--sub);font-weight:500}
+.bat{display:inline-flex;align-items:center;gap:5px}
+.bat i{display:inline-block;width:28px;height:13px;border:2px solid currentColor;border-radius:3px;position:relative}
+.bat i::after{content:"";position:absolute;left:1px;top:1px;bottom:1px;width:calc(var(--p)*0.22px);background:currentColor;border-radius:1px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{display:inline-flex;align-items:center;gap:3px;font-size:.78rem;font-weight:700;border-radius:999px;padding:2px 9px;border:1px solid}
 .tag.ok{color:var(--ok);background:var(--ok-bg);border-color:#9fd0b2}
 .tag.warn{color:var(--warn);background:var(--warn-bg);border-color:#e0b36f}
 .tag.old{color:var(--old);background:var(--old-bg);border-color:#b9bec6}
-.car .btn{margin-top:10px;width:100%}
-.picked{margin-top:8px;font-size:.88rem;background:var(--acc-bg);border-radius:8px;padding:8px 10px}
-footer{margin-top:24px;font-size:.76rem;color:var(--sub);line-height:1.6}
+.tag.sel{color:#fff;background:var(--pri);border-color:var(--pri)}
+.picked{margin-top:6px;font-size:.86rem;background:var(--acc-bg);border-radius:8px;padding:6px 9px;font-weight:600}
+details.teach{margin:16px 0 0;border:1px dashed #9db3b0;border-radius:10px;padding:0 12px}
+details.teach summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:.86rem;font-weight:700;color:var(--sub)}
+details.teach .in{padding-bottom:10px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+footer{margin-top:18px;font-size:.74rem;color:var(--sub);line-height:1.6}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.chip{font-size:.8rem;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
-.state .chip{background:rgba(255,255,255,.7)}
-.car{padding:12px 14px}
-.car .r2{display:flex;gap:14px;align-items:center;margin-top:6px;font-weight:600;flex-wrap:wrap}
-.car .r2 .rg{color:var(--sub);font-weight:500}
-.car .tags{margin-top:6px}
-.car.sel{border:2px solid var(--pri);box-shadow:0 0 0 3px #d6e9e7}
-.car .btn[aria-pressed="true"]{background:var(--pri);color:#fff}
-.picked{margin-top:8px;font-size:.9rem;background:var(--acc-bg);border-radius:8px;padding:8px 10px;font-weight:600}
-.state .lead2{margin-top:6px}
 </style>
 </head>
 <body>
-<a class="skip" href="#taskTitle">跳到查詢條件</a>
+<a class="skip" href="#carsTitle">跳到車輛清單</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-scooter" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="2.5"/><circle cx="18.5" cy="17" r="2.5"/><path d="M8 17h8l-1.6-8.5H12"/><path d="M13 6.5h3.5"/><path d="M3.5 13.5h7.5"/></g></symbol>
   <symbol id="i-ok" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.5"/></g></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></g></symbol>
   <symbol id="i-empty" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 11h5"/></g></symbol>
   <symbol id="i-out" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><path d="M9.5 7.5l5 5M14.5 7.5l-5 5"/></g></symbol>
   <symbol id="i-fail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.1"/></g></symbol>
   <symbol id="i-old" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></g></symbol>
   <symbol id="i-retry" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></g></symbol>
-  <symbol id="i-walk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2-6-3-3 1-4 4 3 3 1M14 15l2 6"/></g></symbol>
 </svg>
 
 <div class="wrap">
   <header class="top">
-    <div class="logo" aria-hidden="true"><svg style="color:#fff"><use href="#i-scooter"/></svg></div>
-    <div>
-      <h1>附近找車</h1>
-      <p>WeMo 找車改版原型・課堂作業</p>
-    </div>
+    <div class="logo" aria-hidden="true"><svg><use href="#i-scooter"/></svg></div>
+    <div><h1>附近找車</h1><p>WeMo 找車改版原型・課堂作業・非官方・資料虛構・不能預訂</p></div>
   </header>
-  <p class="note">非官方頁面・資料皆為虛構・不能預訂</p>
 
   <main>
-    <section class="task" aria-labelledby="taskTitle">
-      <h2 id="taskTitle" tabindex="-1">找一台走得到、電量夠騎的車</h2>
-      <form id="qform" novalidate>
-        <div class="field">
+    <h2 class="task" id="taskTitle" tabindex="-1">找一台走得到、電量夠騎的車</h2>
+    <form id="qform" novalidate>
+      <div class="cond">
+        <div class="full">
           <label for="loc">我的位置</label>
-          <select id="loc" name="loc">
+          <select id="loc">
             <option value="A">示範點 A（附近車多）</option>
             <option value="B">示範點 B（附近車少）</option>
             <option value="C">示範點 C（營運範圍外）</option>
           </select>
+          <p class="hint" style="font-size:.78rem;color:var(--sub);margin:3px 0 0">原型以示範點代替定位；正式服務會直接使用手機目前位置。</p>
         </div>
-        <fieldset>
+        <fieldset class="full">
           <legend>願意走多遠</legend>
           <div class="seg">
             <label><input type="radio" name="walk" value="300"><span>300 公尺</span></label>
@@ -144,173 +143,200 @@ footer{margin-top:24px;font-size:.76rem;color:var(--sub);line-height:1.6}
             <label><input type="radio" name="walk" value="1000"><span>1 公里</span></label>
           </div>
         </fieldset>
-        <div class="field">
-          <label for="trip">這趟要騎多遠</label>
-          <select id="trip" name="trip">
+        <div>
+          <label for="trip">這趟要騎多遠（選填）</label>
+          <select id="trip">
+            <option value="0">不指定</option>
             <option value="3">約 3 公里</option>
-            <option value="8" selected>約 8 公里</option>
+            <option value="8">約 8 公里</option>
             <option value="15">約 15 公里</option>
             <option value="30">約 30 公里</option>
           </select>
-          <p class="hint">用來判斷電量夠不夠騎，不是車子離你多遠。</p>
         </div>
-        <label class="chk"><input type="checkbox" id="onlyEnough"> 只看夠騎的車</label>
-        <details class="teach">
-          <summary>教學情境：模擬連線結果</summary>
-          <div class="field">
-            <label for="sim">連線結果</label>
-            <select id="sim">
-              <option value="normal">正常</option>
-              <option value="fail">讀取失敗</option>
-              <option value="maint">服務維護中</option>
-              <option value="stale">資料過舊（25 分鐘前）</option>
-            </select>
-                      </div>
-        </details>
-        <div class="btns"><button class="btn pri" id="go" type="submit"><svg aria-hidden="true"><use href="#i-search"/></svg>查詢附近車輛</button></div>
-      </form>
+        <div style="align-self:end"><label class="chk" id="onlyWrap"><input type="checkbox" id="onlyEnough" disabled> 只看夠騎的車</label></div>
+      </div>
+      <button class="btn pri" id="go" type="submit"><svg aria-hidden="true"><use href="#i-retry"/></svg>更新附近車輛</button>
+    </form>
+
+    <div class="mapbox" id="mapbox">
+      <svg class="map" id="map" viewBox="0 0 358 280" aria-hidden="true"></svg>
+      <div id="pins" aria-hidden="true"></div>
+      <div class="mapcard state" id="mapcard" hidden></div>
+    </div>
+    <p class="chips" id="mapnote" style="margin-top:6px"></p>
+
+    <p class="sr" id="live" role="status" aria-live="polite"></p>
+    <div id="status"></div>
+    <section aria-labelledby="carsTitle">
+      <div class="listh"><h2 id="carsTitle" tabindex="-1">附近車輛</h2><span id="listNote">由近到遠</span></div>
+      <ol class="cars" id="list" aria-label="附近車輛，由近到遠"></ol>
     </section>
 
-    <section class="res" aria-labelledby="resTitle">
-      <div class="res-h"><h2 id="resTitle" tabindex="-1">查詢結果</h2></div>
-      <div id="status" role="status" aria-live="polite">
-        <div class="state empty"><div class="sh"><svg aria-hidden="true"><use href="#i-search"/></svg><div><h3>尚未查詢</h3></div></div></div>
+    <details class="teach">
+      <summary>教學情境：模擬連線結果</summary>
+      <div class="in">
+        <label for="sim" style="font-size:.85rem;font-weight:700">連線結果</label>
+        <select id="sim">
+          <option value="normal">正常</option>
+          <option value="fail">讀取失敗</option>
+          <option value="maint">服務維護中</option>
+          <option value="stale">資料過舊（25 分鐘前）</option>
+        </select>
+        <p style="font-size:.78rem;color:var(--sub);margin:4px 0 0">選好後按「更新附近車輛」。</p>
       </div>
-      <div id="list"></div>
-    </section>
+    </details>
   </main>
 
-  <footer>
-    W12｜1711531005 鄧方晴｜觀察：WeMo app 6.65.0（2026/12/08）<br>「低於 30% 會限速」引自 WeMo 幫助中心〈租車還車須知〉
-  </footer>
+  <footer>W12｜1711531005 鄧方晴｜觀察：WeMo app 6.65.0（2026/12/08）<br>「低於 30% 會限速」「灰色為非營運範圍或禁停區」引自 WeMo 幫助中心〈租車還車須知〉</footer>
 </div>
 
 <script>
 const $=id=>document.getElementById(id);
-const LOW=30; // 官方：電量低於 30% 會限速
-// 虛構車輛資料：dist 為與示範點的步行距離（公尺）；range 為可騎距離（公里）
+const LOW=30;
+// 虛構資料：dist＝與示範點的步行距離（公尺）、deg＝方位、range＝可騎距離（公里）
 const DATA={
   A:{zone:true,cars:[
-    {id:"TEST-101",dist:120,bat:90,range:60},
-    {id:"TEST-102",dist:260,bat:10,range:11},
-    {id:"TEST-103",dist:340,bat:45,range:30},
-    {id:"TEST-104",dist:470,bat:22,range:16},
-    {id:"TEST-105",dist:780,bat:72,range:48}
-  ]},
+    {id:"TEST-101",dist:120,deg:40,bat:90,range:60},
+    {id:"TEST-102",dist:260,deg:160,bat:10,range:11},
+    {id:"TEST-103",dist:340,deg:250,bat:45,range:30},
+    {id:"TEST-104",dist:470,deg:320,bat:22,range:16},
+    {id:"TEST-105",dist:780,deg:95,bat:72,range:48}]},
   B:{zone:true,cars:[
-    {id:"TEST-201",dist:820,bat:64,range:28},
-    {id:"TEST-202",dist:960,bat:18,range:12}
-  ]},
+    {id:"TEST-201",dist:820,deg:205,bat:64,range:28},
+    {id:"TEST-202",dist:960,deg:35,bat:18,range:12}]},
   C:{zone:false,cars:[]}
 };
-const pad=n=>String(n).padStart(2,"0");
-const hm=d=>pad(d.getHours())+":"+pad(d.getMinutes());
+const pad=n=>String(n).padStart(2,"0"), hm=d=>pad(d.getHours())+":"+pad(d.getMinutes());
 const walkMin=m=>Math.max(1,Math.ceil(m/80));
 const distTxt=m=>m>=1000?(m%1000?(m/1000).toFixed(1):m/1000)+" 公里":m+" 公尺";
 const ico=id=>`<svg aria-hidden="true"><use href="#${id}"/></svg>`;
-let lastQuery=null;
+let picked=null,last=null;
 
-function cond(){
-  return{loc:$("loc").value,walk:+document.querySelector('input[name=walk]:checked').value,
-    trip:+$("trip").value,only:$("onlyEnough").checked,sim:$("sim").value};
-}
-function locName(c){return $("loc").selectedOptions[0].textContent.split("：")[0]}
-function condChips(c,t){
-  const x=[locName(c),`步行 ${distTxt(c.walk)}內`,`這趟 ${c.trip} 公里`];
-  if(t)x.push(t);
-  return `<div class="chips">${x.map(v=>`<span class="chip">${v}</span>`).join("")}</div>`;
-}
-function setStatus(html){$("status").innerHTML=html}
-function setList(html){$("list").innerHTML=html}
-function state(cls,icon,title,body,actions=""){
-  return `<div class="state ${cls}"><div class="sh">${ico(icon)}<div><h3>${title}</h3>${body}</div></div>${actions?`<div class="btns">${actions}</div>`:""}</div>`;
-}
-function act(label,fn,icon,pri){return `<button type="button" class="btn${pri?" pri":""}" data-act="${fn}">${icon?ico(icon):""}${label}</button>`}
+function cond(){return{loc:$("loc").value,walk:+document.querySelector('input[name=walk]:checked').value,trip:+$("trip").value,only:$("onlyEnough").checked&&+$("trip").value>0,sim:$("sim").value}}
+const locName=c=>$("loc").selectedOptions[0].textContent.split("（")[0];
+function chips(c,t){const x=[locName(c),`步行 ${distTxt(c.walk)}內`];if(c.trip)x.push(`這趟 ${c.trip} 公里`);if(t)x.push(t);return x.map(v=>`<span class="chip">${v}</span>`).join("")}
+function card(cls,icon,title,body,actions=""){return `<div class="state ${cls}"><div class="sh">${ico(icon)}<div><h3>${title}</h3>${body}</div></div>${actions?`<div class="btns">${actions}</div>`:""}</div>`}
+function act(label,a,pri,icon){return `<button type="button" class="btn${pri?" pri":""}" data-act="${a}">${icon?ico(icon):""}${label}</button>`}
 
-let picked=null;
-function carCard(car,c,stale){
-  const enough=car.range>=c.trip, low=car.bat<LOW, tags=[], on=picked===car.id;
-  tags.push(enough?`<span class="tag ok">✓ 夠騎這趟（約 ${c.trip} 公里）</span>`:`<span class="tag warn">⚠ 可能不夠騎這趟</span>`);
-  if(low)tags.push(`<span class="tag warn">⚠ 電量低於 ${LOW}%，會限速</span>`);
-  if(stale)tags.push(`<span class="tag old">位置可能已變動</span>`);
-  return `<li class="car${stale?" stale":""}${on?" sel":""}">
-    <div class="r1"><span class="id">${car.id}</span><span class="walk">${ico("i-walk").replace('aria-hidden','style="width:18px;height:18px;vertical-align:-3px" aria-hidden')} ${distTxt(car.dist)}・走 ${walkMin(car.dist)} 分</span></div>
-    <div class="r2"><span class="bat" style="--p:${car.bat}"><i aria-hidden="true"></i>電量 ${car.bat}%</span><span class="rg">可騎約 ${car.range} 公里（依電量估算）</span></div>
-    <div class="tags">${tags.join("")}</div>
-    <button type="button" class="btn" data-pick="${car.id}" aria-pressed="${on}">${on?"✓ 已選這台":"選這台"}</button>
-    ${on?`<p class="picked" role="status">已選 ${car.id}：走約 ${walkMin(car.dist)} 分鐘可到。本原型只示範查詢，不會預訂或扣款。</p>`:""}
-  </li>`;
-}
-
-function run(c){
-  lastQuery=c;picked=null;
-  setList("");
-  setStatus(state("load","i-search","查詢中…",""));
-  setTimeout(()=>{render(c);const r=$("resTitle").getBoundingClientRect();if(r.top>innerHeight*0.6)$("resTitle").scrollIntoView({block:"start",behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});},500);
-}
-
-let lastRender=null;
-function render(c){
-  lastRender=c;
-  const now=new Date();
-  if(c.sim==="fail"){
-    setStatus(state("fail","i-fail","查詢失敗：沒有取得車輛資料",`<p>不代表附近沒車。可能是網路不穩，或手機自動連到收訊差的 Wi-Fi。</p>`,act("重試一次","retry","i-retry",true)));
-    return;
+/* 示意地圖：街道、步行範圍圈、我的位置 */
+const W=358,H=280,CX=179,CY=140,RAD=92;
+function drawMap(c,mode){
+  const streets=`<g stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none">
+    <path d="M-10 70 L370 40"/><path d="M-10 200 L370 230"/><path d="M60 -10 L90 290"/><path d="M250 -10 L230 290"/><path d="M-10 130 Q180 150 370 120"/></g>
+    <g fill="#d6e5dc"><rect x="270" y="150" width="70" height="50" rx="8"/><rect x="20" y="220" width="50" height="40" rx="8"/></g>`;
+  let over="";
+  if(mode==="out"){
+    over=`<defs><pattern id="hat" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#c9ccd0"/><line x1="0" y1="0" x2="0" y2="10" stroke="#9aa0a6" stroke-width="4"/></pattern></defs>
+      <rect width="${W}" height="${H}" fill="url(#hat)" opacity=".75"/>
+      <rect x="${CX-70}" y="14" width="140" height="26" rx="13" fill="#fff"/><text x="${CX}" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="#8a4b00">營運範圍外</text>`;
+  }else if(mode!=="none"){
+    over=`<circle cx="${CX}" cy="${CY}" r="${RAD}" fill="rgba(15,94,90,.08)" stroke="#0f5e5a" stroke-width="2" stroke-dasharray="6 5"/>
+      <rect x="${CX-40}" y="${CY+RAD-9}" width="80" height="18" rx="9" fill="#fff"/><text x="${CX}" y="${CY+RAD+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#0f5e5a">步行 ${distTxt(c.walk)}</text>`;
   }
-  if(c.sim==="maint"){
-    setStatus(state("fail","i-fail","服務維護中，暫時無法查詢",`<p>維護期間不提供租車，所以不顯示車輛數量。請於維護結束後再查詢。</p>`,act("重新查詢","retry","i-retry",true)));
+  $("map").innerHTML=`<rect width="${W}" height="${H}" fill="#e8eeec"/>`+streets+over;
+  $("mapbox").querySelectorAll(".me").forEach(x=>x.remove());
+  const me=document.createElement("div");me.className="me";me.style.left=(CX/W*100)+"%";me.style.top=(CY/H*100)+"%";$("mapbox").appendChild(me);
+}
+function pinsHtml(cars,c,stale,inRange){
+  const s=RAD/c.walk;
+  return cars.map(car=>{
+    const r=car.dist*s,a=car.deg*Math.PI/180;
+    let x=CX+r*Math.sin(a),y=CY-r*Math.cos(a);
+    x=Math.min(W-26,Math.max(26,x));y=Math.min(H-6,Math.max(40,y));
+    const cls=["pin",car.bat<LOW?"low":"",!inRange.has(car.id)?"far":"",stale?"stale":"",picked===car.id?"sel":""].join(" ");
+    return `<button type="button" class="${cls}" tabindex="-1" data-pick="${car.id}" style="left:${x/W*100}%;top:${y/H*100}%" aria-label="${car.id}，電量 ${car.bat}%"><span class="b">${car.bat}%</span></button>`;
+  }).join("");
+}
+function rowHtml(car,c,stale){
+  const on=picked===car.id,tags=[];
+  if(c.trip)tags.push(car.range>=c.trip?`<span class="tag ok">✓ 夠騎這趟（約 ${c.trip} 公里）</span>`:`<span class="tag warn">⚠ 可能不夠騎這趟</span>`);
+  if(car.bat<LOW)tags.push(`<span class="tag warn">⚡ 電量低於 ${LOW}%，會限速</span>`);
+  if(stale)tags.push(`<span class="tag old">位置可能已變動</span>`);
+  if(on)tags.push(`<span class="tag sel">✓ 已選這台</span>`);
+  return `<li><button type="button" class="row${stale?" stale":""}" data-pick="${car.id}" aria-pressed="${on}">
+    <span class="r1"><span class="id">${car.id}</span><span class="walk">${distTxt(car.dist)}・走 ${walkMin(car.dist)} 分</span></span>
+    <span class="r2"><span class="bat" style="--p:${car.bat}"><i aria-hidden="true"></i>電量 ${car.bat}%</span><span class="rg">可騎約 ${car.range} 公里（依電量估算）</span></span>
+    ${tags.length?`<span class="tags">${tags.join("")}</span>`:""}
+    ${on?`<span class="picked" style="display:block">已選 ${car.id}：走約 ${walkMin(car.dist)} 分鐘可到。本原型只示範查詢，不會預訂或扣款。</span>`:""}
+  </button></li>`;
+}
+function setMapcard(html){const m=$("mapcard");if(!html){m.hidden=true;m.innerHTML="";return}
+  const t=document.createElement("div");t.innerHTML=html;const st=t.firstElementChild;
+  m.className="mapcard "+st.className;m.innerHTML=st.innerHTML;m.hidden=false}
+function say(t){$("live").textContent="";setTimeout(()=>$("live").textContent=t,30)}
+
+function render(c){
+  last=c;const now=new Date();
+  $("pins").innerHTML="";$("list").innerHTML="";setMapcard("");$("mapnote").innerHTML="";
+  const list=(h,n)=>{$("list").innerHTML=h;$("listNote").textContent=n};
+  if(c.sim==="fail"||c.sim==="maint"){
+    drawMap(c,"none");
+    setMapcard(c.sim==="fail"
+      ?card("fail","i-fail","查詢失敗：沒有取得車輛資料","<p>不代表附近沒車。可能是網路不穩，或手機自動連到收訊差的 Wi-Fi。</p>",act("重試一次","retry",true,"i-retry"))
+      :card("fail","i-fail","服務維護中，暫時無法查詢","<p>維護期間不提供租車，所以不顯示車輛數量。請於維護結束後再查詢。</p>",act("重新查詢","retry",true,"i-retry")));
+    $("status").innerHTML="";list("","未取得資料");say(c.sim==="fail"?"查詢失敗：沒有取得車輛資料，不代表附近沒車。":"服務維護中，暫時無法查詢。");
     return;
   }
   const d=DATA[c.loc];
   if(!d.zone){
-    setStatus(state("out","i-out","這裡不在營運範圍",`<p>不能在這裡租車或還車。這不是附近剛好沒車，請移動到營運範圍內再查詢。</p>`,act("改用示範點 A","toA","",true)));
-    return;
+    drawMap(c,"out");
+    const s=card("out","i-out","這裡不在營運範圍","<p>不能在這裡租車或還車。這不是附近剛好沒車，請移動到營運範圍內再查詢。</p>",act("改用示範點 A","toA",true));
+    setMapcard(s);$("status").innerHTML="";list("","營運範圍外不列出");say("這裡不在營運範圍，不能租車或還車。");return;
   }
-  const stale=c.sim==="stale";
-  const t=new Date(now.getTime()-(stale?25:2)*60000);
-  const near=d.cars.filter(x=>x.dist<=c.walk).sort((a,b)=>a.dist-b.dist);
+  drawMap(c,"ok");
+  const stale=c.sim==="stale", t=new Date(now-(stale?25:2)*60000), tchip=`${hm(t)} 更新`;
+  const all=[...d.cars].sort((a,b)=>a.dist-b.dist);
+  const near=all.filter(x=>x.dist<=c.walk);
   const shown=c.only?near.filter(x=>x.range>=c.trip):near;
-  const tchip=`${hm(t)} 更新`;
-  if(!picked||!shown.some(x=>x.id===picked))picked=null;
+  if(!shown.some(x=>x.id===picked))picked=null;
+  const inRange=new Set(shown.map(x=>x.id));
+  $("pins").innerHTML=pinsHtml(all,c,stale,inRange);
+  $("mapnote").innerHTML=chips(c,tchip)+`<span class="chip">圖釘數字＝電量；虛線框＝低於 ${LOW}%</span>`;
   if(!near.length){
-    const nearest=[...d.cars].sort((a,b)=>a.dist-b.dist)[0];
-    const next=c.walk<1000?act("擴大到 1 公里","widen","",true):"";
-    setStatus(state("empty","i-empty",`步行 ${distTxt(c.walk)}內沒有車`,
-      `<p>你在營運範圍內，只是這個範圍目前沒有可用的車。${nearest?`最近一台在 <b>${distTxt(nearest.dist)}</b>（走約 ${walkMin(nearest.dist)} 分）。`:""}</p>${condChips(c,tchip)}`,
-      next+act("改條件","edit")));
-    return;
+    const n=all[0],next=c.walk<1000?act("擴大到 1 公里","widen",true):"";
+    const s=card("empty","i-empty",`步行 ${distTxt(c.walk)}內沒有車`,`<p>你在營運範圍內，只是這個範圍目前沒有可用的車。${n?`最近一台在 <b>${distTxt(n.dist)}</b>（走約 ${walkMin(n.dist)} 分）。`:""}</p>`,next+act("改條件","edit"));
+    setMapcard(s);$("status").innerHTML="";list("","範圍內 0 台（淡色圖釘在範圍外）");say(`步行 ${distTxt(c.walk)}內沒有車。`);return;
   }
   if(!shown.length){
-    setStatus(state("empty","i-empty",`附近 ${near.length} 台都不夠騎 ${c.trip} 公里`,
-      `<p>因為勾選了「只看夠騎的車」，所以沒有列出。</p>${condChips(c,tchip)}`,
-      act("顯示全部車輛","unonly","",true)+act("改條件","edit")));
-    return;
+    const s=card("empty","i-empty",`附近 ${near.length} 台都不夠騎 ${c.trip} 公里`,"<p>因為勾選了「只看夠騎的車」，所以沒有列出。</p>",act("顯示全部車輛","unonly",true)+act("改條件","edit"));
+    setMapcard(s);$("status").innerHTML="";list("","0 台符合");say(`附近 ${near.length} 台都不夠騎 ${c.trip} 公里。`);return;
   }
-  const enoughN=shown.filter(x=>x.range>=c.trip).length, lowN=shown.filter(x=>x.bat<LOW).length;
+  const enoughN=c.trip?shown.filter(x=>x.range>=c.trip).length:null, lowN=shown.filter(x=>x.bat<LOW).length;
   if(stale){
-    setStatus(state("old","i-old","資料可能過舊（25 分鐘前）",`<p>這幾台車可能已被租走或移動，請重新整理後再走過去。</p>${condChips(c,tchip)}`,act("重新整理","retry","i-retry",true)));
-  }else{
-    setStatus(state("ok","i-ok",`找到 ${shown.length} 台，其中 ${enoughN} 台夠騎這趟`,
-      `<p>由近到遠排列。${lowN?`有 ${lowN} 台電量低於 ${LOW}%，騎乘會限速。`:""}</p>${condChips(c,tchip)}`));
+    setMapcard(card("old","i-old","資料可能過舊（25 分鐘前）","<p>車可能已被租走或移動，請重新整理後再走過去。</p>",act("重新整理","retry",true,"i-retry")));
   }
-  setList(`<ol class="cars" aria-label="附近車輛，由近到遠">${shown.map(x=>carCard(x,c,stale)).join("")}</ol>`);
+  $("status").innerHTML=card(stale?"old":"ok",stale?"i-old":"i-ok",
+    `找到 ${shown.length} 台${enoughN!==null?`，其中 ${enoughN} 台夠騎這趟`:""}`,
+    `<p>由近到遠排列。${lowN?`有 ${lowN} 台電量低於 ${LOW}%，騎乘會限速。`:""}${c.trip?"":"選填「這趟要騎多遠」可判斷電量夠不夠。"}</p>`);
+  list(shown.map(x=>rowHtml(x,c,stale)).join(""),`${shown.length} 台・由近到遠`);
+  say(`找到 ${shown.length} 台${enoughN!==null?`，其中 ${enoughN} 台夠騎這趟`:""}${stale?"，資料可能過舊":""}。`);
 }
-
-$("qform").addEventListener("submit",e=>{e.preventDefault();run(cond())});
+function run(){
+  const c=cond();$("onlyEnough").disabled=!c.trip;if(!c.trip)$("onlyEnough").checked=false;
+  render(c);
+}
+$("qform").addEventListener("submit",e=>{e.preventDefault();run()});
+["loc","trip"].forEach(id=>$(id).addEventListener("change",run));
+document.querySelectorAll('input[name=walk]').forEach(r=>r.addEventListener("change",run));
+$("onlyEnough").addEventListener("change",run);
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
-  const a=b.dataset.act,p=b.dataset.pick;
+  const p=b.dataset.pick,a=b.dataset.act;
   if(p){
-    picked=picked===p?null:p;render(lastRender);
-    const nb=document.querySelector(`[data-pick="${p}"]`);if(nb)nb.focus();return;
+    picked=picked===p?null:p;render(last);
+    const row=document.querySelector(`.row[data-pick="${p}"]`);
+    if(b.classList.contains("pin")&&row)row.scrollIntoView({block:"nearest",behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+    if(row&&!b.classList.contains("pin"))row.focus();
+    return;
   }
   if(!a)return;
-  if(a==="retry"){$("sim").value="normal";run(cond());b.blur();$("go").focus();}
-  if(a==="widen"){document.querySelector('input[name=walk][value="1000"]').checked=true;run(cond());$("go").focus();}
-  if(a==="unonly"){$("onlyEnough").checked=false;run(cond());$("go").focus();}
-  if(a==="toA"){$("loc").value="A";run(cond());$("go").focus();}
-  if(a==="edit"){$("taskTitle").focus();$("taskTitle").scrollIntoView({block:"start"});}
+  if(a==="retry"){$("sim").value="normal";run();$("go").focus()}
+  if(a==="widen"){document.querySelector('input[name=walk][value="1000"]').checked=true;run();$("go").focus()}
+  if(a==="unonly"){$("onlyEnough").checked=false;run();$("go").focus()}
+  if(a==="toA"){$("loc").value="A";run();$("go").focus()}
+  if(a==="edit"){$("taskTitle").focus()}
 });
+run();
 </script>
 </body>
 </html>
