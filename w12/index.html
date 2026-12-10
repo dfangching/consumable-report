@@ -94,6 +94,10 @@ footer{margin-top:24px;font-size:.76rem;color:var(--sub);line-height:1.6}
 .car .r2{display:flex;gap:14px;align-items:center;margin-top:6px;font-weight:600;flex-wrap:wrap}
 .car .r2 .rg{color:var(--sub);font-weight:500}
 .car .tags{margin-top:6px}
+.car.sel{border:2px solid var(--pri);box-shadow:0 0 0 3px #d6e9e7}
+.car .btn[aria-pressed="true"]{background:var(--pri);color:#fff}
+.picked{margin-top:8px;font-size:.9rem;background:var(--acc-bg);border-radius:8px;padding:8px 10px;font-weight:600}
+.state .lead2{margin-top:6px}
 </style>
 </head>
 <body>
@@ -223,39 +227,43 @@ function state(cls,icon,title,body,actions=""){
 }
 function act(label,fn,icon,pri){return `<button type="button" class="btn${pri?" pri":""}" data-act="${fn}">${icon?ico(icon):""}${label}</button>`}
 
+let picked=null;
 function carCard(car,c,stale){
-  const enough=car.range>=c.trip, low=car.bat<LOW, tags=[];
-  if(!enough)tags.push(`<span class="tag warn">⚠ 可能不夠騎</span>`);
-  if(low)tags.push(`<span class="tag warn">⚠ 低於 ${LOW}% 會限速</span>`);
-  if(enough&&!low)tags.push(`<span class="tag ok">✓ 夠騎</span>`);
+  const enough=car.range>=c.trip, low=car.bat<LOW, tags=[], on=picked===car.id;
+  tags.push(enough?`<span class="tag ok">✓ 夠騎這趟（約 ${c.trip} 公里）</span>`:`<span class="tag warn">⚠ 可能不夠騎這趟</span>`);
+  if(low)tags.push(`<span class="tag warn">⚠ 電量低於 ${LOW}%，會限速</span>`);
   if(stale)tags.push(`<span class="tag old">位置可能已變動</span>`);
-  return `<li class="car${stale?" stale":""}">
+  return `<li class="car${stale?" stale":""}${on?" sel":""}">
     <div class="r1"><span class="id">${car.id}</span><span class="walk">${ico("i-walk").replace('aria-hidden','style="width:18px;height:18px;vertical-align:-3px" aria-hidden')} ${distTxt(car.dist)}・走 ${walkMin(car.dist)} 分</span></div>
-    <div class="r2"><span class="bat" style="--p:${car.bat}"><i aria-hidden="true"></i>電量 ${car.bat}%</span><span class="rg">可騎約 ${car.range} 公里</span></div>
+    <div class="r2"><span class="bat" style="--p:${car.bat}"><i aria-hidden="true"></i>電量 ${car.bat}%</span><span class="rg">可騎約 ${car.range} 公里（依電量估算）</span></div>
     <div class="tags">${tags.join("")}</div>
+    <button type="button" class="btn" data-pick="${car.id}" aria-pressed="${on}">${on?"✓ 已選這台":"選這台"}</button>
+    ${on?`<p class="picked" role="status">已選 ${car.id}：走約 ${walkMin(car.dist)} 分鐘可到。本原型只示範查詢，不會預訂或扣款。</p>`:""}
   </li>`;
 }
 
 function run(c){
-  lastQuery=c;
+  lastQuery=c;picked=null;
   setList("");
   setStatus(state("load","i-search","查詢中…",""));
   setTimeout(()=>{render(c);const r=$("resTitle").getBoundingClientRect();if(r.top>innerHeight*0.6)$("resTitle").scrollIntoView({block:"start",behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});},500);
 }
 
+let lastRender=null;
 function render(c){
+  lastRender=c;
   const now=new Date();
   if(c.sim==="fail"){
-    setStatus(state("fail","i-fail","沒有取得車輛資料",`<p>不代表附近沒車，請檢查網路後重試。</p>`,act("重試","retry","i-retry",true)));
+    setStatus(state("fail","i-fail","查詢失敗：沒有取得車輛資料",`<p>不代表附近沒車。可能是網路不穩，或手機自動連到收訊差的 Wi-Fi。</p>`,act("重試一次","retry","i-retry",true)));
     return;
   }
   if(c.sim==="maint"){
-    setStatus(state("fail","i-fail","服務維護中",`<p>維護期間無法租車，結束後再查詢。</p>`,act("重新查詢","retry","i-retry",true)));
+    setStatus(state("fail","i-fail","服務維護中，暫時無法查詢",`<p>維護期間不提供租車，所以不顯示車輛數量。請於維護結束後再查詢。</p>`,act("重新查詢","retry","i-retry",true)));
     return;
   }
   const d=DATA[c.loc];
   if(!d.zone){
-    setStatus(state("out","i-out","這裡不在營運範圍",`<p>不能租車或還車，不是附近沒車。</p>`,act("改用示範點 A","toA","",true)));
+    setStatus(state("out","i-out","這裡不在營運範圍",`<p>不能在這裡租車或還車。這不是附近剛好沒車，請移動到營運範圍內再查詢。</p>`,act("改用示範點 A","toA","",true)));
     return;
   }
   const stale=c.sim==="stale";
@@ -263,24 +271,27 @@ function render(c){
   const near=d.cars.filter(x=>x.dist<=c.walk).sort((a,b)=>a.dist-b.dist);
   const shown=c.only?near.filter(x=>x.range>=c.trip):near;
   const tchip=`${hm(t)} 更新`;
+  if(!picked||!shown.some(x=>x.id===picked))picked=null;
   if(!near.length){
     const nearest=[...d.cars].sort((a,b)=>a.dist-b.dist)[0];
     const next=c.walk<1000?act("擴大到 1 公里","widen","",true):"";
     setStatus(state("empty","i-empty",`步行 ${distTxt(c.walk)}內沒有車`,
-      `${nearest?`<p>最近一台在 ${distTxt(nearest.dist)}（走 ${walkMin(nearest.dist)} 分）。</p>`:""}${condChips(c,tchip)}`,
+      `<p>你在營運範圍內，只是這個範圍目前沒有可用的車。${nearest?`最近一台在 <b>${distTxt(nearest.dist)}</b>（走約 ${walkMin(nearest.dist)} 分）。`:""}</p>${condChips(c,tchip)}`,
       next+act("改條件","edit")));
     return;
   }
   if(!shown.length){
-    setStatus(state("empty","i-empty",`附近 ${near.length} 台都不夠騎 ${c.trip} 公里`,condChips(c,tchip),
+    setStatus(state("empty","i-empty",`附近 ${near.length} 台都不夠騎 ${c.trip} 公里`,
+      `<p>因為勾選了「只看夠騎的車」，所以沒有列出。</p>${condChips(c,tchip)}`,
       act("顯示全部車輛","unonly","",true)+act("改條件","edit")));
     return;
   }
-  const enoughN=shown.filter(x=>x.range>=c.trip).length;
+  const enoughN=shown.filter(x=>x.range>=c.trip).length, lowN=shown.filter(x=>x.bat<LOW).length;
   if(stale){
-    setStatus(state("old","i-old","資料是 25 分鐘前的",`<p>車可能已被租走，請重新整理。</p>${condChips(c,tchip)}`,act("重新整理","retry","i-retry",true)));
+    setStatus(state("old","i-old","資料可能過舊（25 分鐘前）",`<p>這幾台車可能已被租走或移動，請重新整理後再走過去。</p>${condChips(c,tchip)}`,act("重新整理","retry","i-retry",true)));
   }else{
-    setStatus(state("ok","i-ok",`找到 ${shown.length} 台・${enoughN} 台夠騎`,condChips(c,tchip)));
+    setStatus(state("ok","i-ok",`找到 ${shown.length} 台，其中 ${enoughN} 台夠騎這趟`,
+      `<p>由近到遠排列。${lowN?`有 ${lowN} 台電量低於 ${LOW}%，騎乘會限速。`:""}</p>${condChips(c,tchip)}`));
   }
   setList(`<ol class="cars" aria-label="附近車輛，由近到遠">${shown.map(x=>carCard(x,c,stale)).join("")}</ol>`);
 }
@@ -290,10 +301,8 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   const a=b.dataset.act,p=b.dataset.pick;
   if(p){
-    document.querySelectorAll(".picked").forEach(x=>x.remove());
-    const div=document.createElement("p");div.className="picked";div.setAttribute("role","status");
-    div.textContent=`已選 ${p}。本原型只示範查詢，不會預訂或扣款。`;
-    b.insertAdjacentElement("afterend",div);return;
+    picked=picked===p?null:p;render(lastRender);
+    const nb=document.querySelector(`[data-pick="${p}"]`);if(nb)nb.focus();return;
   }
   if(!a)return;
   if(a==="retry"){$("sim").value="normal";run(cond());b.blur();$("go").focus();}
