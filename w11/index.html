@@ -207,6 +207,8 @@
   .hlist li{padding:10px 0;border-bottom:1px solid var(--line)}
   .hlist .d{color:var(--sub);font-size:15px}
   .hlist .tag{font-size:14px}
+  #prefWrap{border:0;background:none;padding:0;min-height:44px;margin-top:2px;gap:8px;font-size:15px;color:var(--sub)}
+  #prefWrap input{width:22px;height:22px}
   @media (max-width:359px){.hfilters{grid-template-columns:1fr}.bars li{grid-template-columns:1fr}}
 
   @media (max-width:259px){ /* 手機文字放大 200% 時版面約只剩 195px */
@@ -314,26 +316,28 @@
             <li>按螢幕右側的實體鍵「<b>選單</b>」。</li>
             <li>點畫面左側的「<b>計數器</b>」。</li>
             <li>點上方的「<b>列印</b>」分頁。</li>
-            <li>左側「<b>黑色</b>」「<b>彩色</b>」兩個數字要完整入鏡、避開反光，再按「開啟相機」拍下；這兩個數字就是要填的黑白、彩色轉數。</li>
+            <li>看右側表格「<b>總計數</b>」這一欄：「<b>黑色</b>」那格是黑白轉數、「<b>全彩</b>」那格是彩色轉數。整個表格入鏡、避開反光，再按「開啟相機」拍下。</li>
           </ol>
-          <svg class="demo" viewBox="0 0 300 172" role="img" aria-label="計數器畫面示意：右側實體鍵選單；左側計數器；上方列印分頁；左側黑色與彩色兩個數字以虛線框標出，是要拍與要填的數字">
-            <rect x="2" y="2" width="256" height="150" rx="10" fill="#E9ECF3" stroke="#9AA3B5"/>
-            <g font-size="11" text-anchor="middle" fill="#1B1B24">
-              <rect x="10" y="10" width="70" height="20" rx="4" fill="#FFE7B8" stroke="#CA7300"/><text x="45" y="24">計數器</text>
-              <text x="45" y="50" fill="#5F5F70">總計數值</text><text x="45" y="63" fill="#5F5F70">4,300,000</text>
-              <text x="45" y="84">黑色</text><text x="45" y="98" font-size="13" font-weight="700">2,070,000</text>
-              <text x="45" y="118">彩色</text><text x="45" y="132" font-size="13" font-weight="700">2,270,000</text>
-              <rect x="88" y="10" width="38" height="18" rx="9" fill="#fff" stroke="#9AA3B5"/><text x="107" y="23">複印</text>
-              <rect x="130" y="8" width="38" height="20" rx="9" fill="#5B43EF"/><text x="149" y="23" fill="#fff" font-weight="700">列印</text>
-              <rect x="172" y="10" width="38" height="18" rx="9" fill="#fff" stroke="#9AA3B5"/><text x="191" y="23">掃描</text>
-              <rect x="214" y="10" width="38" height="18" rx="9" fill="#fff" stroke="#9AA3B5"/><text x="233" y="23">其它</text>
-              <rect x="88" y="36" width="164" height="108" rx="6" fill="#fff" stroke="#C9CEDA"/>
-              <text x="170" y="94" fill="#8A90A0">（右側明細表不用拍）</text>
+          <svg class="demo" viewBox="0 0 300 178" role="img" aria-label="計數器畫面示意：右側實體鍵選單；上方列印分頁；右側表格總計數欄的黑色與全彩兩格以虛線框標出，是要拍與要填的數字">
+            <rect x="2" y="2" width="258" height="156" rx="10" fill="#E9ECF3" stroke="#9AA3B5"/>
+            <g font-size="10" text-anchor="middle" fill="#1B1B24">
+              <rect x="8" y="10" width="52" height="18" rx="4" fill="#FFE7B8" stroke="#CA7300"/><text x="34" y="23">計數器</text>
+              <text x="34" y="62" fill="#8A90A0">（左側</text><text x="34" y="75" fill="#8A90A0">不用看）</text>
+              <rect x="66" y="10" width="44" height="18" rx="9" fill="#fff" stroke="#9AA3B5"/><text x="88" y="23">複印</text>
+              <rect x="114" y="8" width="44" height="20" rx="9" fill="#5B43EF"/><text x="136" y="23" fill="#fff" font-weight="700">列印</text>
+              <rect x="162" y="10" width="44" height="18" rx="9" fill="#fff" stroke="#9AA3B5"/><text x="184" y="23">掃描</text>
+              <rect x="210" y="10" width="44" height="18" rx="9" fill="#fff" stroke="#9AA3B5"/><text x="232" y="23">其它</text>
+              <rect x="66" y="34" width="188" height="118" rx="6" fill="#fff" stroke="#C9CEDA"/>
+              <text x="140" y="50" font-weight="700">總計數</text><text x="190" y="50" fill="#5F5F70">大尺寸</text><text x="234" y="46" fill="#5F5F70" font-size="8">總計數</text><text x="234" y="56" fill="#5F5F70" font-size="7">(複印+列印)</text>
+              <text x="88" y="76" text-anchor="start" x2="0" dx="-16">黑色</text><text x="140" y="76" font-size="12" font-weight="700">2,070,000</text><text x="190" y="76" fill="#8A90A0">…</text><text x="234" y="76" fill="#8A90A0">…</text>
+              <text x="88" y="102" dx="-16" text-anchor="start">全彩</text><text x="140" y="102" font-size="12" font-weight="700">2,270,000</text><text x="190" y="102" fill="#8A90A0">…</text><text x="234" y="102" fill="#8A90A0">…</text>
+              <text x="88" y="126" dx="-16" text-anchor="start" fill="#8A90A0">兩色</text><text x="140" y="126" fill="#8A90A0">0</text>
+              <text x="88" y="146" dx="-16" text-anchor="start" fill="#8A90A0">各色合計</text><text x="140" y="146" fill="#8A90A0">…</text>
             </g>
-            <rect x="8" y="72" width="74" height="66" rx="6" fill="none" stroke="#5B43EF" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <rect x="104" y="60" width="72" height="50" rx="6" fill="none" stroke="#5B43EF" stroke-width="2.5" stroke-dasharray="6 4"/>
             <rect x="266" y="62" width="30" height="30" rx="6" fill="#1B1B24"/><text x="281" y="81" font-size="10" fill="#fff" text-anchor="middle">選單</text>
             <text x="281" y="106" font-size="9" fill="#5F5F70" text-anchor="middle">實體鍵</text>
-            <text x="150" y="168" font-size="11" fill="#5B43EF" text-anchor="middle">虛線框：黑色、彩色兩個數字（數字為示意）</text>
+            <text x="150" y="173" font-size="11" fill="#5B43EF" text-anchor="middle">虛線框：總計數欄的黑色、全彩（數字為示意）</text>
           </svg>
           <p class="why">照片是月底對帳的依據：轉數有疑問時，可以用照片確認當下的數字。</p>
           <button type="button" class="secondary" id="guideClose">收起教學</button>
